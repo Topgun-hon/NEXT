@@ -1,93 +1,216 @@
-# Nextjs-app
+# Next.js Invoice Dashboard
 
+A modern, full-stack invoice and customer management dashboard built with **Next.js 16**, **React 19**, and **TypeScript**. Manage customers, create and track invoices, and monitor revenue with a clean, responsive UI powered by **Tailwind CSS**.
 
+## 🚀 Features
 
-## Getting started
+- **Dashboard Overview** - Real-time revenue charts and latest invoices at a glance
+- **Customer Management** - View, search, and manage all customers
+- **Invoice Management** - Create, edit, view, and delete invoices
+- **Authentication** - Secure login with NextAuth.js
+- **Responsive Design** - Mobile-friendly interface with Tailwind CSS
+- **Search & Filtering** - Fast, debounced search across customers and invoices
+- **Pagination** - Efficient data pagination for large datasets
+- **Status Tracking** - Track invoice status (pending/paid) with visual indicators
+- **Type-Safe** - Full TypeScript support for reliability
+- **Database** - PostgreSQL integration for persistent data storage
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 📋 Tech Stack
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Next.js | ^16.0.10 | React framework with App Router |
+| React | ^19.2.0 | UI library |
+| TypeScript | ^6.0.2 | Type safety |
+| Tailwind CSS | 3.4.17 | Styling |
+| NextAuth.js | 5.0.0-beta.25 | Authentication |
+| PostgreSQL | ^3.4.6 | Database |
+| Zod | ^3.25.17 | Schema validation |
+| bcryptjs | ^2.4.3 | Password hashing |
+| Heroicons | ^2.2.0 | UI icons |
 
-## Add your files
+## 🛠️ Installation
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Prerequisites
+- Node.js 18+ 
+- pnpm (or npm/yarn)
+- PostgreSQL database
+
+### Setup Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd nextjs-dashboard
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Set up environment variables**
+   Create a `.env.local` file in the root directory:
+   ```env
+   DATABASE_URL=postgresql://user:password@localhost:5432/dashboard
+   NEXTAUTH_SECRET=your-secret-key-here
+   NEXTAUTH_URL=http://localhost:3000
+   ```
+
+4. **Set up the database**
+   ```bash
+   # Run seed script to populate sample data
+   pnpm run seed
+   ```
+
+5. **Start the development server**
+   ```bash
+   pnpm dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📖 Usage
+
+### Available Scripts
+
+```bash
+# Development server with Turbopack
+pnpm dev
+
+# Production build
+pnpm build
+
+# Start production server
+pnpm start
+
+# Run linting
+pnpm lint
+```
+
+### Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/honoreniyogushimwa63-group/nextjs-app.git
-git branch -M main
-git push -uf origin main
+nextjs-dashboard/
+├── app/                      # Next.js App Router
+│   ├── dashboard/           # Dashboard routes
+│   │   ├── customers/       # Customer management
+│   │   ├── invoices/        # Invoice management
+│   │   └── (overview)/      # Dashboard overview
+│   ├── lib/                 # Utilities & data access
+│   │   ├── actions.ts       # Server actions
+│   │   ├── data.ts          # Database queries
+│   │   ├── definitions.ts   # Type definitions
+│   │   └── utils.ts         # Helper functions
+│   └── ui/                  # React components
+│       ├── dashboard/       # Dashboard components
+│       └── invoices/        # Invoice components
+├── public/                  # Static assets
+├── types/                   # TypeScript type definitions
+└── tailwind.config.ts       # Tailwind configuration
 ```
 
-## Integrate with your tools
+## 🔐 Authentication
 
-* [Set up project integrations](https://gitlab.com/honoreniyogushimwa63-group/nextjs-app/-/settings/integrations)
+This project uses **NextAuth.js** for authentication. Users must log in to access the dashboard.
 
-## Collaborate with your team
+### Default Credentials
+The seed script creates a test user:
+- **Email**: user@example.com
+- **Password**: password123
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+*Note: Change these credentials in production!*
 
-## Test and Deploy
+## 🗄️ Database Schema
 
-Use the built-in continuous integration in GitLab.
+The application manages three main entities:
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- **Users** - Authentication credentials and user info
+- **Customers** - Customer details and contact information
+- **Invoices** - Invoice records with amounts, dates, and status
 
-***
+All data is stored in PostgreSQL with proper indexing for performance.
 
-# Editing this README
+## 🎨 UI Components
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Key reusable components:
 
-## Suggestions for a good README
+- `Button` - Customizable button component
+- `Search` - Debounced search input
+- `Pagination` - Data pagination control
+- `StatusBadge` - Invoice status indicator
+- `Breadcrumbs` - Navigation breadcrumbs
+- `SideNav` - Sidebar navigation
+- `Cards` - Dashboard metric cards
+- `RevenueChart` - Revenue visualization
+- `Table` - Data table component
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## ✅ Code Quality
 
-## Name
-Choose a self-explaining name for your project.
+- **ESLint** - Code linting and quality checks
+- **TypeScript** - Static type checking
+- **Accessibility** - WCAG compliance for UI components
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Run linting:
+```bash
+pnpm lint
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 🐛 Troubleshooting
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### ESLint Compatibility Issues
+If you encounter ESLint errors with `eslint-plugin-react`, ensure you're using ESLint 9.x (not 10.x) for compatibility with the current `eslint-config-next` version.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Database Connection Issues
+- Verify PostgreSQL is running
+- Check `DATABASE_URL` in `.env.local`
+- Ensure database credentials are correct
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Port Already in Use
+If port 3000 is busy:
+```bash
+pnpm dev -- -p 3001
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 📦 Deployment
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Deploy to Vercel (Recommended)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+1. Push your code to GitHub/GitLab
+2. Import the project in [Vercel Dashboard](https://vercel.com)
+3. Add environment variables
+4. Deploy with one click
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Deploy to Other Platforms
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- **Docker** - Build a Docker image for containerized deployment
+- **AWS, GCP, Azure** - Use their Node.js hosting options
+- **Self-hosted** - Run on any server with Node.js support
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Build for production:
+```bash
+pnpm build
+pnpm start
+```
 
-## License
-For open source projects, say how it is licensed.
+## 🤝 Contributing
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 📞 Support
+
+For issues and feature requests, please use the [GitHub Issues](https://github.com/your-username/nextjs-dashboard/issues) page.
+
+---
+
+**Happy invoicing! 🎉**
