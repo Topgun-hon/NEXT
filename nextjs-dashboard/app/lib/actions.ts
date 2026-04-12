@@ -18,6 +18,7 @@ const FormSchema = z.object({
 const CreateInvoice = FormSchema.omit({ id: true, date: true });
 
 export async function createInvoice(formData: FormData) {
+    
   const { customerId, amount, status } = CreateInvoice.parse({
     customerId: formData.get("customerId"),
     amount: formData.get("amount"),
@@ -27,6 +28,7 @@ export async function createInvoice(formData: FormData) {
   const amountInCents = amount * 100;
   const date = new Date().toISOString().split("T")[0];
   try {
+    
     await sql`INSERT INTO invoices (customer_id, amount, status, date) VALUES (${customerId},${amountInCents},${status},${date})`;
   } catch (error) {
     console.error(error);
